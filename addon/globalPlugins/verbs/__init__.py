@@ -251,10 +251,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				cleanLst.remove(item)
 				cleanLst.extend([x.group(1) for x in re.finditer(pattern7, item)])
 		title = f"Conjuguer le verbe {self.verb}"
-		infinitif = f"<h1>{group.replace(' Groupe: ---', '')} Le verbe {self.verb} est un auxiliaire.</h1>"\
-			if "---" in group else f"<h1>Groupe : {group} groupe.</h1>"
+		infinitif = f"Le verbe {self.verb} est un auxiliaire."\
+			if "---" in group else f"Groupe : {group} groupe."
 		frm = []
-		frm.append(infinitif)
+		frm.append(f"<h1>{infinitif}</h1>")
 		for item in lst:
 			if item in modes:
 				frm.append(f"<h1>{item}</h1>")
@@ -268,8 +268,6 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		elif config.conf["verbs"]["displayConjugationMode"] == "defaultBrowser":
 			displayInDefaultBrowser(fileName="conjugaison", title=title, body=msg)
 		else:
-			infinitif = f"{group.replace(' Groupe: ---', '')} Le verbe {self.verb} est un auxiliaire."\
-				if "---" in group else f"{group}."
 			cleanLst.insert(0, infinitif)
 			msg = "\r\n".join(cleanLst)
 			wx.CallAfter(ui.browseableMessage, title=title, message=msg)
